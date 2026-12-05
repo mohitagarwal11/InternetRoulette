@@ -1,0 +1,64 @@
+:root {
+  color: #251f18;
+  background: #f7f3eb;
+  font-family: Georgia, "Times New Roman", serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 360px;
+}
+button {
+  font: inherit;
+}
+.roulette {
+  min-height: 350px;
+  padding: 20px;
+  overflow: hidden;
+}
+h1 {
+  max-width: 300px;
+  margin: 27px 0 15px;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.intro {
+  max-width: 275px;
+  margin: 0;
+  color: #665d52;
+  font:
+    15px/1.45 Arial,
+    sans-serif;
+}
+.spin-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 31px;
+  padding: 15px 17px;
+  cursor: pointer;
+  border: 0;
+  border-radius: 3px;
+  color: #fffdf7;
+  background: #273832;
+  box-shadow: 4px 4px 0 #d7ccbd;
+  font:
+    700 15px/1 Arial,
+    sans-serif;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.spin-button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 #d7ccbd;
+}
+.spin-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #d7ccbd;
+}

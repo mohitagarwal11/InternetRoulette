@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Internet Roulette",
+  "version": "1.0.0",
+  "description": "A random doorway to the internet's more interesting corners.",
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Internet Roulette"
+  }
+}
