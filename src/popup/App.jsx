@@ -9,11 +9,17 @@ function pickDestination(previous) {
 }
 
 function App() {
-  const [lastDestination, setLastDestination] = useState(null);
+  const [lastDestination, setLastDestination] = useState(() => {
+    const lastUrl = window.localStorage.getItem("lastDestinationUrl");
+    return (
+      destinations.find((destination) => destination.url === lastUrl) ?? null
+    );
+  });
 
   function spin() {
     const destination = pickDestination(lastDestination);
     setLastDestination(destination);
+    window.localStorage.setItem("lastDestinationUrl", destination.url);
     window.open(destination.url, "_blank", "noopener,noreferrer");
   }
 
@@ -30,6 +36,20 @@ function App() {
       <button className="spin-button" type="button" onClick={spin}>
         Try Your Luck!
       </button>
+      <p>
+        Your last destination:{" "}
+        {lastDestination ? (
+          <a
+            href={lastDestination.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {lastDestination.name}
+          </a>
+        ) : (
+          "None yet"
+        )}
+      </p>
     </main>
   );
 }
